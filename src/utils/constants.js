@@ -41,10 +41,10 @@ export const SKILLS = [
 export const PROJECTS = [
   {
     id:          '01',
-    title:       'Developer Infrastructure Tool',
+    title:       'Dev Infra Tool',
     description: 'A lightweight, modular developer toolchain for building and managing C-based infrastructure. Features automated build pipelines, dependency tracking, memory-safe module linking, and Docker integration for reproducible environments.',
     tech:        ['C', 'Makefiles', 'Docker', 'Linux', 'Bash'],
-    github:      'https://github.com/gauranga18',
+    github:      'https://github.com/gauranga18/forge',
     demo:        null,
     status:      'WIP',
     featured:    true,

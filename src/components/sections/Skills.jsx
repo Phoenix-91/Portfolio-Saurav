@@ -13,42 +13,48 @@ const SOLAR_SKILLS = [
     sub: 'Systems & Kernel',
     color: '#F4D03F',       // yellow
     emissive: '#B7950B',
-    size: 0.44
+    size: 0.44,
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><ellipse cx="50" cy="34" rx="22" ry="24" fill="white" opacity="0.9"/><ellipse cx="50" cy="73" rx="23" ry="19" fill="white" opacity="0.9"/><ellipse cx="50" cy="70" rx="13" ry="13" fill="#F4D03F" opacity="0.65"/><ellipse cx="38" cy="26" rx="6" ry="7" fill="white"/><ellipse cx="62" cy="26" rx="6" ry="7" fill="white"/><circle cx="39" cy="28" r="3" fill="#111"/><circle cx="63" cy="28" r="3" fill="#111"/><ellipse cx="50" cy="43" rx="7" ry="5" fill="#F4D03F"/><ellipse cx="36" cy="92" rx="8" ry="4" fill="#F4D03F"/><ellipse cx="64" cy="92" rx="8" ry="4" fill="#F4D03F"/></svg>`,
   },
   {
     name: 'C',
     sub: 'Low-level Systems',
     color: '#3498DB',       // blue
     emissive: '#1B4F72',
-    size: 0.37
+    size: 0.37,
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M75,26 Q50,6 24,24 Q6,37 6,50 Q6,63 24,76 Q50,94 75,74" fill="none" stroke="white" stroke-width="14" stroke-linecap="round"/></svg>`,
   },
   {
     name: 'Docker',
     sub: 'Containerization',
     color: '#1ABC9C',       // teal
     emissive: '#0E6655',
-    size: 0.41
+    size: 0.41,
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="10" y="14" width="16" height="13" rx="2" fill="white" opacity="0.9"/><rect x="32" y="14" width="16" height="13" rx="2" fill="white" opacity="0.9"/><rect x="54" y="14" width="16" height="13" rx="2" fill="white" opacity="0.9"/><rect x="10" y="33" width="16" height="13" rx="2" fill="white" opacity="0.9"/><rect x="32" y="33" width="16" height="13" rx="2" fill="white" opacity="0.9"/><rect x="54" y="33" width="16" height="13" rx="2" fill="white" opacity="0.9"/><path d="M5,56 Q5,48 14,48 L76,48 Q84,48 84,56 L84,70 Q65,88 44,88 Q22,88 5,74 Z" fill="white" opacity="0.85"/><path d="M76,48 Q88,40 86,24" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" opacity="0.8"/><circle cx="18" cy="62" r="4" fill="#1ABC9C"/></svg>`,
   },
   {
     name: 'Git',
     sub: 'Version Control',
     color: '#E74C3C',       // red
     emissive: '#7B241C',
-    size: 0.39
+    size: 0.39,
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="30" cy="78" r="9" fill="white" opacity="0.9"/><circle cx="30" cy="20" r="9" fill="white" opacity="0.9"/><line x1="30" y1="68" x2="30" y2="30" stroke="white" stroke-width="5" stroke-linecap="round" opacity="0.9"/><circle cx="75" cy="44" r="9" fill="white" opacity="0.9"/><path d="M30,58 Q30,44 75,44" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" opacity="0.9"/><path d="M75,44 Q75,22 30,22" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" opacity="0.9"/></svg>`,
   },
   {
     name: 'YAML',
     sub: 'Configuration',
     color: '#9B59B6',       // purple
     emissive: '#512E5F',
-    size: 0.34
+    size: 0.34,
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="8" y="12" width="22" height="10" rx="2" fill="white" opacity="0.9"/><rect x="38" y="12" width="54" height="10" rx="2" fill="white" opacity="0.5"/><rect x="8" y="30" width="22" height="10" rx="2" fill="white" opacity="0.9"/><rect x="38" y="30" width="40" height="10" rx="2" fill="white" opacity="0.5"/><rect x="18" y="48" width="18" height="10" rx="2" fill="white" opacity="0.75"/><rect x="44" y="48" width="44" height="10" rx="2" fill="white" opacity="0.5"/><rect x="18" y="66" width="18" height="10" rx="2" fill="white" opacity="0.75"/><rect x="44" y="66" width="32" height="10" rx="2" fill="white" opacity="0.5"/><rect x="18" y="84" width="18" height="10" rx="2" fill="white" opacity="0.75"/><rect x="44" y="84" width="38" height="10" rx="2" fill="white" opacity="0.5"/></svg>`,
   },
   {
     name: 'Java',
     sub: 'Backend & OOP',
     color: '#E67E22',       // orange
     emissive: '#6E2C00',
-    size: 0.41
+    size: 0.41,
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M22,40 L28,80 L68,80 L74,40 Z" fill="white" opacity="0.9"/><path d="M68,54 Q86,54 86,65 Q86,76 68,76" fill="none" stroke="white" stroke-width="7" stroke-linecap="round" opacity="0.9"/><path d="M35,32 Q39,21 35,12" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" opacity="0.75"/><path d="M48,29 Q52,18 48,9" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" opacity="0.75"/><path d="M62,32 Q66,21 62,12" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" opacity="0.75"/><ellipse cx="47" cy="83" rx="26" ry="5" fill="white" opacity="0.4"/></svg>`,
   },
 ]
 
@@ -58,6 +64,29 @@ const TWO_PI  = Math.PI * 2
 // Initial group rotation so planet 0 faces camera (positive Z) at scroll = 0
 // Camera at +Z → front = angle π/2. Planet 0 at local angle 0 → needs group.y = π/2
 const INIT_ROT = Math.PI / 2
+
+// ─── Icon texture hook (SVG string → THREE.CanvasTexture) ────────────────────
+function useIconTexture(svgStr) {
+  const [tex, setTex] = useState(null)
+  useEffect(() => {
+    const canvas = document.createElement('canvas')
+    canvas.width  = 256
+    canvas.height = 256
+    const ctx = canvas.getContext('2d')
+    const img = new Image()
+    img.onload = () => {
+      ctx.clearRect(0, 0, 256, 256)
+      ctx.drawImage(img, 0, 0, 256, 256)
+      const t = new THREE.CanvasTexture(canvas)
+      t.needsUpdate = true
+      setTex(t)
+      URL.revokeObjectURL(img.src)
+    }
+    const url = URL.createObjectURL(new Blob([svgStr], { type: 'image/svg+xml' }))
+    img.src = url
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  return tex
+}
 
 // ─── Sun ──────────────────────────────────────────────────────────────────────
 const Sun = () => {
@@ -226,6 +255,7 @@ const Planet = ({ skill, index }) => {
   const g2Ref    = useRef()
   const scaleRef = useRef(1)
   const wpRef    = useRef(new THREE.Vector3())
+  const iconTex  = useIconTexture(skill.icon)
 
   // Fixed local position within the orbit group
   const localAngle = (index / N) * TWO_PI
@@ -325,6 +355,22 @@ const Planet = ({ skill, index }) => {
           {skill.name}
         </Text>
       </Billboard>
+
+      {/* Tech icon overlay — always faces camera, renders over sphere */}
+      {iconTex && (
+        <Billboard>
+          <mesh>
+            <planeGeometry args={[skill.size * 1.75, skill.size * 1.75]} />
+            <meshBasicMaterial
+              map={iconTex}
+              transparent
+              alphaTest={0.01}
+              depthTest={false}
+              depthWrite={false}
+            />
+          </mesh>
+        </Billboard>
+      )}
     </group>
   )
 }

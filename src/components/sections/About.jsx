@@ -1,37 +1,32 @@
-import { useRef, useState, useEffect } from 'react'
+import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { FaMapMarkerAlt } from 'react-icons/fa'
-import { STATS } from '../../utils/constants'
 import SectionTitle from '../ui/SectionTitle'
 import GlassCard from '../ui/GlassCard'
-import { fadeUp, slideInLeft, slideInRight, staggerContainer } from '../../utils/animations'
+import { slideInLeft, slideInRight } from '../../utils/animations'
 import './About.css'
 
-const CountUp = ({ target, inView }) => {
-  const [count, setCount] = useState(0)
-  const isNumeric = /^\d+$/.test(target)
 
-  useEffect(() => {
-    if (!inView || !isNumeric) return
-    const end = parseInt(target)
-    const dur  = 1500
-    const step = dur / end
-    let current = 0
-    const timer = setInterval(() => {
-      current++
-      setCount(current)
-      if (current >= end) clearInterval(timer)
-    }, step)
-    return () => clearInterval(timer)
-  }, [inView, target, isNumeric])
-
-  if (!isNumeric) return <>{target}</>
-  return <>{count}</>
-}
+const EDUCATION = [
+  {
+    institution: 'Pragmatic Senior Secondary School',
+    degree: 'Higher Secondary in Arts',
+    field: 'Arts',
+    duration: 'Jan 2021 – Apr 2023',
+  },
+  {
+    institution: 'Chandigarh University',
+    degree: 'BCA',
+    field: 'Computer Science',
+    duration: 'Jun 2023 – Aug 2026',
+  },
+]
 
 const About = () => {
-  const ref    = useRef(null)
+  const ref = useRef(null)
   const inView = useInView(ref, { once: true, amount: 0.2 })
+  const eduRef = useRef(null)
+  const eduInView = useInView(eduRef, { once: true, amount: 0.3 })
 
   return (
     <section id="about" className="about section" ref={ref}>
@@ -92,25 +87,54 @@ const About = () => {
               of GDB and Valgrind. When I'm not coding, you'll find me by the Brahmaputra.
             </p>
 
-            {/* Stats */}
-            <motion.div
-              className="about-stats"
-              variants={staggerContainer(0.15, 0.3)}
-              initial="hidden"
-              animate={inView ? 'visible' : 'hidden'}
-            >
-              {STATS.map((stat) => (
-                <motion.div key={stat.label} className="stat-card" variants={fadeUp}>
-                  <GlassCard className="stat-card__inner">
-                    <span className="stat-value">
-                      <CountUp target={stat.value.replace(/\D/g, '') || stat.value} inView={inView} />
-                      {stat.value.match(/[+∞]/) ? stat.value.replace(/\d/g, '') : ''}
-                    </span>
-                    <span className="stat-label">{stat.label}</span>
-                  </GlassCard>
+
+            {/* Education */}
+            <div className="about-education" ref={eduRef}>
+              <p className="currently-label">// Education</p>
+              <div className="edu-cards-row">
+
+                {/* Card 1 */}
+                <motion.div
+                  className="edu-card-wrap"
+                  initial={{ opacity: 0, x: -40 }}
+                  animate={eduInView ? { opacity: 1, x: 0 } : {}}
+                  transition={{ duration: 0.55, ease: 'easeOut', delay: 0 }}
+                >
+                  <div className="edu-card">
+                    <div className="edu-card__header">
+                      <span className="edu-icon" aria-hidden="true">🎓</span>
+                      <span className="edu-institution">{EDUCATION[0].institution}</span>
+                    </div>
+                    <p className="edu-degree">{EDUCATION[0].degree} · {EDUCATION[0].field}</p>
+                    <p className="edu-duration">{EDUCATION[0].duration}</p>
+                  </div>
                 </motion.div>
-              ))}
-            </motion.div>
+
+                {/* Connector */}
+                <div className="edu-connector" aria-hidden="true">
+                  <div className="edu-connector__line" />
+                  <span className="edu-connector__arrow">›</span>
+                </div>
+
+                {/* Card 2 */}
+                <motion.div
+                  className="edu-card-wrap"
+                  initial={{ opacity: 0, x: -40 }}
+                  animate={eduInView ? { opacity: 1, x: 0 } : {}}
+                  transition={{ duration: 0.55, ease: 'easeOut', delay: 0.15 }}
+                >
+                  <div className="edu-card">
+                    <div className="edu-card__header">
+                      <span className="edu-icon" aria-hidden="true">🏛️</span>
+                      <span className="edu-institution">{EDUCATION[1].institution}</span>
+                    </div>
+                    <p className="edu-degree">{EDUCATION[1].degree} · {EDUCATION[1].field}</p>
+                    <p className="edu-duration">{EDUCATION[1].duration}</p>
+                  </div>
+                </motion.div>
+
+              </div>
+            </div>
 
             {/* Currently */}
             <div className="about-currently">

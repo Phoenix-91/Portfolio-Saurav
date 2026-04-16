@@ -1,4 +1,6 @@
-.about { background: var(--color-bg-secondary); }
+.about {
+  background: var(--color-bg-secondary);
+}
 
 .about-layout {
   display: grid;
@@ -8,7 +10,9 @@
 }
 
 @media (min-width: 900px) {
-  .about-layout { grid-template-columns: 320px 1fr; }
+  .about-layout {
+    grid-template-columns: 320px 1fr;
+  }
 }
 
 /* ── Avatar card ──────────────────────────────────────── */
@@ -70,7 +74,9 @@
   color: var(--color-text-muted);
 }
 
-.about-location__icon { color: var(--color-accent-gold); }
+.about-location__icon {
+  color: var(--color-accent-gold);
+}
 
 .about-badge {
   position: absolute;
@@ -114,39 +120,6 @@
   color: var(--color-text-muted);
 }
 
-/* ── Stats ────────────────────────────────────────────── */
-.about-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-
-.stat-card { flex: 1; min-width: 120px; }
-
-.stat-card__inner {
-  padding: 20px 16px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.stat-value {
-  font-family: var(--font-display);
-  font-size: 2rem;
-  font-weight: 900;
-  background: linear-gradient(135deg, var(--color-accent-gold), var(--color-accent-amber));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.stat-label {
-  font-size: 0.8rem;
-  color: var(--color-text-muted);
-  font-family: var(--font-mono);
-}
-
 /* ── Currently ────────────────────────────────────────── */
 .about-currently {
   padding-top: 8px;
@@ -171,3 +144,136 @@
   color: var(--color-text-muted);
   padding-left: 0;
 }
+
+/* ── Education ────────────────────────────────────────────── */
+.about-education {
+  padding-top: 4px;
+}
+
+.edu-cards-row {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 0;
+  margin-top: 10px;
+}
+
+.edu-card-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+/* mirrors the old stat-card GlassCard: same bg, border, radius, font */
+.edu-card {
+  height: 100%;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 20px 16px;
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  font-family: var(--font-mono);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition:
+    border-color var(--transition-fast) var(--transition-smooth),
+    box-shadow   var(--transition-fast) var(--transition-smooth);
+}
+
+.edu-card:hover {
+  border-color: var(--color-border-hover);
+  box-shadow: var(--shadow-gold);
+}
+
+.edu-card__header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.edu-icon {
+  font-size: 1rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.edu-institution {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  line-height: 1.35;
+}
+
+.edu-degree {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.edu-duration {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--color-accent-gold);
+  opacity: 0.8;
+  margin: 0;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+/* ── Connector ───────────────────────────────────────────── */
+.edu-connector {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 0 8px;
+  gap: 2px;
+}
+
+.edu-connector__line {
+  width: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-border), var(--color-accent-gold));
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+.edu-connector__arrow {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  color: var(--color-accent-gold);
+  opacity: 0.75;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* ── Mobile ──────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .edu-cards-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .edu-connector {
+    flex-direction: column;
+    padding: 6px 0;
+    align-items: center;
+    width: 100%;
+    gap: 1px;
+  }
+
+  .edu-connector__line {
+    width: 1px;
+    height: 18px;
+    background: linear-gradient(180deg, var(--color-border), var(--color-accent-gold));
+  }
+
+  .edu-connector__arrow {
+    transform: rotate(90deg);
+  }
+}
